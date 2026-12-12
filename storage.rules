@@ -1,0 +1,11 @@
+rules_version = '2';
+// Firebase Storage is not used by WEBX TEST AI. This default-deny file is a
+// safety net if Storage is enabled later; existing uploads stay on their
+// current provider.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

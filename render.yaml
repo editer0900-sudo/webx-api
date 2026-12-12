@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: webx-test-ai-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev --no-audit --no-fund
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: WEBX_HOST
+        value: 0.0.0.0
+      - key: WEBX_LOGIN_GATE
+        value: "1"
+      - key: FIREBASE_PROJECT_ID
+        value: webxtestai
+      - key: WEBX_CORS_ORIGINS
+        value: https://webxtestai.xo.je
+      - key: TRUST_PROXY
+        value: "1"
+      - key: WEBX_ALLOW_PRIVATE
+        value: "0"
+      - key: WEBX_REQUIRE_DOMAIN_VERIFICATION
+        value: "1"
+      - key: WEBX_DOMAIN_VERIFICATION_DAYS
+        value: "90"
+      - key: WEBX_DOMAIN_LIMIT
+        value: "20"
+      - key: WEBX_BROWSER
+        value: "off"
+      # Set this in the Render dashboard. Generate one with:
+      #   openssl rand -hex 32
+      - key: WEBX_DATA_KEY
+        sync: false

@@ -1,0 +1,6 @@
+{
+  "crawlDepth": 1,
+  "maxPages": 3,
+  "maxLinks": 40,
+  "concurrency": 6
+}

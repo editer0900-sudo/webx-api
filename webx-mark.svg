@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="webx-mark-title">
+  <title id="webx-mark-title">WEBX TEST AI mark</title>
+  <defs>
+    <linearGradient id="webx-frame" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#63e6ff"/>
+      <stop offset=".55" stop-color="#7b5cff"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="webx-signal" x1="15" y1="21" x2="49" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9df6ff"/>
+      <stop offset=".46" stop-color="#8b7bff"/>
+      <stop offset="1" stop-color="#f0a6ff"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 22V13a4 4 0 0 1 4-4h9M42 9h9a4 4 0 0 1 4 4v9M55 42v9a4 4 0 0 1-4 4h-9M22 55h-9a4 4 0 0 1-4-4v-9" stroke="url(#webx-frame)" stroke-width="2.2" opacity=".78"/>
+    <path d="M16 22 25 45 32 29 39 45 48 22" stroke="url(#webx-signal)" stroke-width="5.5"/>
+  </g>
+  <circle cx="32" cy="29" r="2.4" fill="#f8fbff"/>
+  <circle cx="32" cy="29" r="5.4" fill="none" stroke="#c4b5fd" stroke-width="1" opacity=".5"/>
+</svg>

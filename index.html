@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEBX TEST AI — website quality testing</title>
+<meta name="theme-color" content="#03040a">
+<meta name="description" content="Isolated, evidence-backed website audits: accessibility, SEO, performance, mobile readiness, domain configuration, links, security and monitoring.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2.2.0-logo">
+</head>
+<body class="booting">
+<a class="skip-link" href="#views">Skip to content</a>
+<div class="boot-screen" id="boot-screen" role="status" aria-live="polite" aria-label="Starting WEBX AI">
+  <div class="boot-grid" aria-hidden="true"></div>
+  <div class="boot-inner">
+    <div class="boot-visual" aria-hidden="true">
+      <svg class="robot robot-boot" viewBox="0 0 200 220"><use href="#i-robot"/></svg>
+      <svg class="cloud-loader cloud-boot" viewBox="0 0 240 140"><use href="#i-cloud-loader"/></svg>
+    </div>
+    <p class="boot-brand">WEBX <b>TEST</b> AI</p>
+    <p class="boot-status" id="boot-status">Initializing WEBX AI...</p>
+    <div class="boot-track" aria-hidden="true"><i></i></div>
+    <p class="boot-note">Secure Access. Intelligent Testing.</p>
+  </div>
+</div>
+<svg hidden aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="i-grid" viewBox="0 0 24 24" width="24" height="24"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24" width="24" height="24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" width="24" height="24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" width="24" height="24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24" width="24" height="24"><path d="M4 18a8 8 0 1 1 16 0M12 18l4-6"/><circle cx="12" cy="18" r="1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" width="24" height="24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" width="24" height="24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1.7 1.7M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1.7-1.7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" width="24" height="24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" width="24" height="24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" width="24" height="24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24" width="24" height="24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" width="24" height="24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" width="24" height="24"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" width="24" height="24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" width="24" height="24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" width="24" height="24"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 5v6h-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" width="24" height="24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.5 21.5 20H2.5z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="i-symbol" viewBox="0 0 24 24" width="24" height="24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" width="24" height="24"><path d="M12 20s-7.5-4.7-7.5-10a4.2 4.2 0 0 1 7.5-2.6A4.2 4.2 0 0 1 19.5 10C19.5 15.3 12 20 12 20z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-4 4-6 7-6s5.5 2 7 6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" width="24" height="24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-3 3 3 3m-6 0 2 2"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24" width="24" height="24"><path d="M3 3l18 18"/><path d="M10.6 6.2A10.8 10.8 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.4 4.1M6.3 6.8A17.4 17.4 0 0 0 2 12s3.6 6 10 6a10.6 10.6 0 0 0 4.1-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" width="24" height="24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" width="24" height="24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></symbol>
+  <!-- Original WEBX robot mascot. Indigo metallic shell, cyan optics, violet chest core. -->
+  <symbol id="i-robot" viewBox="0 0 200 220" width="200" height="220">
+    <defs>
+      <linearGradient id="rb-body" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#4338a8"/>
+        <stop offset=".48" stop-color="#0b0f24"/>
+        <stop offset="1" stop-color="#6d5cff"/>
+      </linearGradient>
+      <linearGradient id="rb-head" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#6d5cff"/>
+        <stop offset=".45" stop-color="#0e1330"/>
+        <stop offset="1" stop-color="#7c4dff"/>
+      </linearGradient>
+      <linearGradient id="rb-orange" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#9fe8ff"/>
+        <stop offset="1" stop-color="#6d5cff"/>
+      </linearGradient>
+      <linearGradient id="rb-violet" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f2f8ff"/>
+        <stop offset=".5" stop-color="#9fe8ff"/>
+        <stop offset="1" stop-color="#63e6ff"/>
+      </linearGradient>
+      <filter id="rb-glow" x="-120%" y="-120%" width="340%" height="340%">
+        <feGaussianBlur stdDeviation="4" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <g stroke="none">
+      <ellipse cx="100" cy="208" rx="58" ry="9" fill="#03040a" opacity=".55"/>
+      <path d="M100 24v24" fill="none" stroke="#5b5fd6" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="100" cy="20" r="7" fill="url(#rb-orange)" filter="url(#rb-glow)"/>
+      <rect x="22" y="70" width="24" height="50" rx="11" fill="#12172f" stroke="#4a4f9a" stroke-width="1.5"/>
+      <rect x="154" y="70" width="24" height="50" rx="11" fill="#12172f" stroke="#4a4f9a" stroke-width="1.5"/>
+      <circle cx="34" cy="95" r="4" fill="#d9f7ff" filter="url(#rb-glow)"/>
+      <circle cx="166" cy="95" r="4" fill="#63e6ff" filter="url(#rb-glow)"/>
+      <rect x="42" y="38" width="116" height="102" rx="34" fill="url(#rb-head)" stroke="#6d5cff" stroke-width="2"/>
+      <rect x="52" y="54" width="96" height="68" rx="26" fill="#070a18" stroke="#2a2f6a" stroke-width="1.5"/>
+      <g filter="url(#rb-glow)">
+        <rect x="69" y="78" width="20" height="11" rx="5.5" fill="#f4fdff"/>
+        <rect x="111" y="78" width="20" height="11" rx="5.5" fill="#8befff"/>
+      </g>
+      <path d="M86 105h28" fill="none" stroke="#4a4f9a" stroke-width="3" stroke-linecap="round"/>
+      <rect x="86" y="138" width="28" height="18" rx="7" fill="#141a36" stroke="#4a4f9a" stroke-width="1.5"/>
+      <path d="M58 156h84a20 20 0 0 1 20 20v12a16 16 0 0 1-16 16H54a16 16 0 0 1-16-16v-12a20 20 0 0 1 20-20z" fill="url(#rb-body)" stroke="#5b5fd6" stroke-width="2"/>
+      <circle cx="100" cy="184" r="13" fill="#0a0e20" stroke="#5b5fd6" stroke-width="1.5"/>
+      <path d="M93 179l7 10 7-10" fill="none" stroke="url(#rb-orange)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="24" y="160" width="20" height="44" rx="10" fill="#141a36" stroke="#4a4f9a" stroke-width="1.5"/>
+      <rect x="156" y="160" width="20" height="44" rx="10" fill="#141a36" stroke="#4a4f9a" stroke-width="1.5"/>
+      <circle cx="62" cy="173" r="2.5" fill="#d9f7ff"/>
+      <circle cx="70" cy="173" r="2.5" fill="#d9f7ff" opacity=".6"/>
+      <circle cx="78" cy="173" r="2.5" fill="#63e6ff" opacity=".75"/>
+      <path d="M132 105h18" fill="none" stroke="url(#rb-violet)" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    </g>
+  </symbol>
+
+  <!-- Original WEBX cloud loader, tuned to the indigo and cyan palette. Not a third-party cloud logo or affiliation mark. -->
+  <symbol id="i-cloud-loader" viewBox="0 0 240 140" width="240" height="140">
+    <defs>
+      <linearGradient id="cl-cloud" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#dbe7ff"/>
+        <stop offset=".55" stop-color="#8fa4ff"/>
+        <stop offset="1" stop-color="#6d5cff"/>
+      </linearGradient>
+      <linearGradient id="cl-wire" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#10162e"/>
+        <stop offset=".55" stop-color="#3d4bb8"/>
+        <stop offset="1" stop-color="#10162e"/>
+      </linearGradient>
+      <filter id="cl-glow" x="-40%" y="-60%" width="180%" height="240%">
+        <feGaussianBlur stdDeviation="5" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <g stroke="none">
+      <ellipse cx="118" cy="121" rx="76" ry="9" fill="#6d5cff" opacity=".14"/>
+      <g fill="url(#cl-cloud)" filter="url(#cl-glow)">
+        <circle cx="88" cy="70" r="34"/>
+        <circle cx="134" cy="55" r="31"/>
+        <circle cx="171" cy="78" r="25"/>
+        <rect x="52" y="74" width="146" height="38" rx="19"/>
+      </g>
+      <path d="M62 88c14-10 30-13 46-11" fill="none" stroke="#eef4ff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <path d="M92 82l12 17 12-17 12 17 12-17" fill="none" stroke="url(#cl-wire)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+      <circle cx="90" cy="41" r="4" fill="#eef4ff" opacity=".9"/>
+      <circle cx="143" cy="31" r="3" fill="#dbe7ff" opacity=".75"/>
+      <circle cx="186" cy="63" r="3" fill="#dbe7ff" opacity=".55"/>
+      <circle cx="69" cy="66" r="2.5" fill="#dbe7ff" opacity=".6"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="shell">
+  <header class="site-header">
+    <a class="brand" href="#dashboard" data-nav="dashboard" aria-label="WEBX TEST AI dashboard">
+      <span class="mark" aria-hidden="true"><img src="brand/webx-mark.svg" alt="" width="32" height="32" decoding="async"></span>
+      <span class="brand-text">WEBX <b>TEST</b> AI</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Views">
+      <button type="button" data-nav="dashboard"><svg><use href="#i-grid"/></svg>Dashboard</button>
+      <button type="button" data-nav="scan"><svg><use href="#i-scan"/></svg>New scan</button>
+      <button type="button" data-nav="results"><svg><use href="#i-chart"/></svg>Results</button>
+      <button type="button" data-nav="accessibility"><svg><use href="#i-eye"/></svg>Accessibility</button>
+      <button type="button" data-nav="seo"><svg><use href="#i-search"/></svg>SEO</button>
+      <button type="button" data-nav="performance"><svg><use href="#i-gauge"/></svg>Performance</button>
+      <button type="button" data-nav="mobile"><svg><use href="#i-phone"/></svg>Mobile</button>
+      <button type="button" data-nav="security"><svg><use href="#i-shield"/></svg>Security</button>
+      <button type="button" data-nav="domain"><svg><use href="#i-globe"/></svg>Domain</button>
+      <button type="button" data-nav="links"><svg><use href="#i-link"/></svg>Links</button>
+      <button type="button" data-nav="monitors"><svg><use href="#i-activity"/></svg>Monitoring</button>
+      <button type="button" data-nav="history"><svg><use href="#i-clock"/></svg>History</button>
+      <button type="button" data-nav="compare"><svg><use href="#i-copy"/></svg>Compare</button>
+      <button type="button" data-nav="report"><svg><use href="#i-file"/></svg>Report</button>
+      <button type="button" data-nav="platform"><svg><use href="#i-symbol"/></svg>Platform</button>
+    </nav>
+    <nav class="nav-secondary" aria-label="Configuration">
+      <button type="button" data-nav="settings"><svg><use href="#i-settings"/></svg>Settings</button>
+      <button type="button" data-nav="ai"><svg><use href="#i-key"/></svg>AI providers</button>
+      <button type="button" data-nav="domains"><svg><use href="#i-globe"/></svg>Domains</button>
+    </nav>
+  </header>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="view-kicker">Overview</p>
+        <h1 id="view-title">Dashboard</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="status-readout" id="status-pill" data-state="idle" role="status" aria-live="polite"><i aria-hidden="true"></i><span>Scanner idle</span></span>
+        <a class="ghost account-button" id="account-button" href="#login" aria-label="Sign in with Google">
+          <img id="account-avatar" class="account-avatar" alt="" width="22" height="22" hidden>
+          <svg id="account-icon" aria-hidden="true"><use href="#i-user"/></svg>
+          <span id="account-label">Sign in</span>
+        </a>
+        <a class="ghost support-link" id="support-link" href="support.html" aria-label="Support WEBX TEST AI"><svg aria-hidden="true"><use href="#i-heart"/></svg>Support</a>
+        <button type="button" class="primary" id="quick-scan">New scan</button>
+      </div>
+    </header>
+
+    <main id="views">
+      <!-- Dashboard -->
+      <section data-view="dashboard" class="view">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">Website quality testing</p>
+            <h2 id="hero-title">A <em>clear</em> assessment of a public site.</h2>
+            <p>One focused check for accessibility, SEO, links, performance, mobile readiness, domain configuration and security.</p>
+            <div class="scan-signals" aria-hidden="true">
+              <span><i></i>Accessibility</span>
+              <span><i></i>Performance</span>
+              <span><i></i>Security</span>
+              <span><i></i>Links</span>
+            </div>
+            <div class="bot-companion" id="bot-companion" data-state="idle">
+              <div class="bot-mini-stage" aria-hidden="true">
+                <span class="bot-ring"></span>
+                <svg class="robot robot-mini" viewBox="0 0 200 220"><use href="#i-robot"/></svg>
+              </div>
+              <div class="bot-copy">
+                <strong id="robot-status">WEBX AI is ready</strong>
+                <span id="robot-detail">Signed in and waiting for your next scan.</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-3d" id="webx-3d-stage" aria-hidden="true">
+              <canvas id="webx-3d-canvas"></canvas>
+              <div class="hero-3d-fallback">
+                <span class="fallback-orbit fallback-orbit-a"></span>
+                <span class="fallback-orbit fallback-orbit-b"></span>
+                <span class="fallback-word">WEBX</span>
+                <span class="fallback-sub">TEST AI</span>
+              </div>
+              <div class="scene-hud">
+                <span class="hud-left">WEBX CORE / 01</span>
+                <span class="hud-right"><i></i>REALTIME</span>
+                <span class="hud-bottom">WEBGL · PROCEDURAL GEOMETRY</span>
+              </div>
+            </div>
+            <form class="hero-form" id="hero-form" novalidate>
+              <label class="sr-only" for="hero-url">Website address</label>
+              <div class="input-row">
+                <input id="hero-url" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com" aria-describedby="hero-error hero-hint" required>
+                <button type="submit" class="primary" id="hero-submit">Run test</button>
+              </div>
+              <p class="hint hero-hint" id="hero-hint">Read-only checks on a site you own or have permission to test.</p>
+              <p class="error" id="hero-error" role="alert" hidden></p>
+            </form>
+          </div>
+        </section>
+        <div class="notice error-notice" id="api-notice" role="status" hidden>
+          <strong>Scanner API unavailable</strong>
+          <p id="api-notice-text">This hosting serves the interface only. Connect the Node.js backend to enable scanning, monitoring and PDF reports.</p>
+        </div>
+        <div class="panel home-ad" id="home-ad">
+          <div class="ad-visual" aria-hidden="true"><span>AD</span><i></i><i></i><i></i></div>
+          <div class="ad-copy">
+            <span class="ad-label">Sponsored · Adsterra Smartlink</span>
+            <h3>Support WEBX TEST AI</h3>
+            <p>Keep these checks free. The sponsor link opens in a new tab; nothing opens automatically.</p>
+          </div>
+          <a class="primary support-link" href="https://asiafilm.org/4/3d69c158baac84acaa07eef157eab4a5" target="_blank" rel="noopener noreferrer sponsored" aria-label="Open sponsor link, Adsterra Smartlink"><svg aria-hidden="true"><use href="#i-heart"/></svg>Open sponsor link</a>
+        </div>
+        <div class="section-head">
+          <div><h2>Latest assessment</h2><p>Real results from scans stored on this device.</p></div>
+          <button type="button" class="ghost" data-nav="scan">Open scan page</button>
+        </div>
+        <div class="stats" id="dash-stats"></div>
+        <div class="two-col">
+          <div class="panel" id="dash-latest"></div>
+          <div class="panel">
+            <h3>Recent activity</h3>
+            <div id="dash-history"></div>
+          </div>
+        </div>
+        <div class="two-col spaced">
+          <div class="panel">
+            <h3>Monitoring at a glance</h3>
+            <div id="dash-monitors"></div>
+          </div>
+          <div class="panel">
+            <h3>Recent issues and changes</h3>
+            <div id="dash-outages"></div>
+            <div id="dash-changes"></div>
+            <div id="dash-issues"></div>
+          </div>
+        </div>
+        <div class="panel spaced">
+          <h3>Quick actions</h3>
+          <div class="row-actions">
+            <button type="button" class="ghost" data-nav="scan"><svg><use href="#i-plus"/></svg>New scan</button>
+            <button type="button" class="ghost" data-nav="monitors"><svg><use href="#i-activity"/></svg>Monitoring</button>
+            <button type="button" class="ghost" data-nav="compare"><svg><use href="#i-copy"/></svg>Compare</button>
+            <button type="button" class="ghost" data-nav="platform"><svg><use href="#i-symbol"/></svg>Platform map</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sign in -->
+      <section data-view="login" class="view view-login" hidden>
+        <div class="auth-stage">
+          <div class="auth-showcase">
+            <div class="auth-aurora" aria-hidden="true"></div>
+            <div class="auth-grid" aria-hidden="true"></div>
+            <a class="brand auth-brand" href="#login" data-nav="login" aria-label="WEBX TEST AI secure sign in">
+              <span class="mark" aria-hidden="true"><img src="brand/webx-mark.svg" alt="" width="32" height="32" decoding="async"></span>
+              <span class="brand-text">WEBX <b>TEST</b> AI</span>
+            </a>
+
+            <div class="auth-robot" aria-hidden="true">
+              <span class="auth-orbit auth-orbit-a"></span>
+              <span class="auth-orbit auth-orbit-b"></span>
+              <span class="auth-orbit auth-orbit-c"></span>
+              <svg class="robot robot-login" viewBox="0 0 200 220"><use href="#i-robot"/></svg>
+              <svg class="cloud-loader cloud-login" viewBox="0 0 240 140"><use href="#i-cloud-loader"/></svg>
+              <span class="auth-bot-shadow"></span>
+            </div>
+
+            <div class="auth-pitch">
+              <p class="eyebrow">Secure by design</p>
+              <h2>Your testing workspace, <em>locked</em> to you.</h2>
+              <p class="auth-tagline">Secure Access. Intelligent Testing.</p>
+              <ul class="auth-points">
+                <li>
+                  <svg aria-hidden="true"><use href="#i-shield"/></svg>
+                  <span><strong>Account-bound history</strong>Every scan, report and provider key stays with your identity.</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#i-lock"/></svg>
+                  <span><strong>Verified access</strong>Protected pages and private APIs require a valid signed-in session.</span>
+                </li>
+                <li>
+                  <svg aria-hidden="true"><use href="#i-activity"/></svg>
+                  <span><strong>Live intelligence</strong>The robot reports real scanner stages, never invented progress.</span>
+                </li>
+              </ul>
+            </div>
+
+            <p class="auth-visual-status" id="auth-visual-status" role="status" aria-live="polite">
+              <span class="bot-eyes" aria-hidden="true"><i></i><i></i></span>
+              <span id="auth-robot-status">WEBX AI is ready to verify you.</span>
+            </p>
+          </div>
+
+          <div class="auth-panel">
+            <div class="auth-card">
+              <div class="auth-card-head">
+                <p class="eyebrow">Account</p>
+                <h2 id="login-heading">Welcome back</h2>
+                <p class="muted" id="login-subheading">Sign in to open your private testing workspace.</p>
+              </div>
+
+              <div class="login-status" id="login-status" role="status" aria-live="polite" hidden></div>
+
+              <div id="login-signed-out">
+                <a class="google-button" id="google-signin" href="/auth/start.php" rel="nofollow">
+                  <svg class="google-g" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                  </svg>
+                  <span>Continue with Google</span>
+                </a>
+                <p class="login-hint">Google sign-in returns you to the dashboard after verification.</p>
+
+                <div class="auth-divider" aria-hidden="true"><span>or use email</span></div>
+
+                <form id="email-auth-form" class="auth-form" novalidate>
+                  <div class="field" id="auth-name-field" hidden>
+                    <label for="auth-name">Display name</label>
+                    <div class="input-shell">
+                      <svg class="input-icon" aria-hidden="true"><use href="#i-user"/></svg>
+                      <input id="auth-name" type="text" autocomplete="name" maxlength="80" placeholder="How should WEBX address you?">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="auth-email">Email address</label>
+                    <div class="input-shell">
+                      <svg class="input-icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                      <input id="auth-email" type="email" autocomplete="username" inputmode="email" maxlength="254" spellcheck="false" placeholder="you@example.com" required>
+                    </div>
+                  </div>
+                  <div class="field" id="auth-password-field">
+                    <label for="auth-password">Password</label>
+                    <div class="input-shell">
+                      <svg class="input-icon" aria-hidden="true"><use href="#i-key"/></svg>
+                      <input id="auth-password" type="password" autocomplete="current-password" maxlength="128" placeholder="Your password" required>
+                      <button type="button" class="password-toggle" id="auth-password-toggle" aria-label="Show password" aria-pressed="false">
+                        <svg aria-hidden="true"><use id="auth-password-icon" href="#i-eye"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="auth-options">
+                    <label class="remember-row" for="auth-remember"><input id="auth-remember" type="checkbox" checked> <span>Remember me on this device</span></label>
+                    <button type="button" class="link-button" id="auth-forgot">Forgot password?</button>
+                  </div>
+                  <p class="error" id="auth-error" role="alert" hidden></p>
+                  <p class="ok-text" id="auth-status" role="status" hidden></p>
+                  <button type="submit" class="primary auth-submit" id="auth-submit">
+                    <span id="auth-submit-label">Sign in</span>
+                    <span class="btn-loader" aria-hidden="true"><svg class="cloud-loader cloud-button" viewBox="0 0 240 140"><use href="#i-cloud-loader"/></svg></span>
+                  </button>
+                  <div class="auth-links auth-mode-link">
+                    <span class="muted">New to WEBX?</span>
+                    <button type="button" class="link-button" id="auth-mode-toggle">Create account</button>
+                  </div>
+                </form>
+              </div>
+
+              <div id="login-signed-in" hidden>
+                <div class="login-profile">
+                  <img id="login-avatar" alt="" width="64" height="64">
+                  <div><strong id="login-name"></strong><span id="login-email" class="muted"></span></div>
+                </div>
+                <dl class="account-facts">
+                  <div><dt>Role</dt><dd id="login-role">Member</dd></div>
+                  <div><dt>Email status</dt><dd id="login-verified">—</dd></div>
+                  <div><dt>Account status</dt><dd id="login-account-status">—</dd></div>
+                  <div><dt>Member since</dt><dd id="login-created">—</dd></div>
+                  <div><dt>Last sign-in</dt><dd id="login-last-signin">—</dd></div>
+                  <div><dt>Session</dt><dd id="login-session">—</dd></div>
+                </dl>
+                <div class="row-actions">
+                  <button type="button" class="primary" data-nav="dashboard">Continue to dashboard</button>
+                  <a class="ghost" id="signout-link" href="/auth/logout.php">Sign out</a>
+                </div>
+                <div class="auth-links">
+                  <button type="button" class="link-button" id="verify-resend" hidden>Resend verification email</button>
+                </div>
+              </div>
+
+              <p class="login-gate-note"><strong>Sign-in required.</strong> The dashboard, scanner, history, monitoring and provider settings open only after authentication. Scans and provider keys are stored server-side and encrypted at rest.</p>
+              <p class="login-note">Firebase Authentication handles passwords with its own hashing and verification. WEBX never stores your password. Session tokens are held by the Firebase SDK and sent to the WEBX API in explicit headers, not in a cookie.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- New scan -->
+      <section data-view="scan" class="view" hidden>
+        <div class="scan-intro">
+          <h2>Test a public website</h2>
+          <p>Enter a full address. The scanner verifies that it is public, then fetches and parses the response. Internal networks and cloud metadata addresses are refused.</p>
+        </div>
+        <form id="scan-form" class="scan-form" novalidate>
+          <label for="scan-url">Website address</label>
+          <div class="input-row">
+            <input id="scan-url" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com" aria-describedby="scan-hint scan-error" required>
+            <button type="submit" class="primary" id="scan-submit">Start scan</button>
+            <button type="button" class="ghost" id="scan-cancel" hidden>Cancel</button>
+          </div>
+          <p class="hint" id="scan-hint">Examples: <span>example.com</span>, <span>https://your-site.org/path</span>. HTTP and HTTPS only; internal and reserved targets are refused.</p>
+          <label class="check-row" for="scan-authorized"><input id="scan-authorized" type="checkbox" required> I own this website or have written permission to test it.</label>
+          <div class="error-actions">
+            <p class="error" id="scan-error" role="alert" hidden></p>
+            <button type="button" class="ghost" id="scan-retry" hidden>Try again</button>
+          </div>
+        </form>
+        <div class="panel progress-panel" id="scan-progress" hidden aria-live="polite">
+          <span class="scan-sweep" aria-hidden="true"></span>
+          <div class="progress-head"><span class="scan-bot" aria-hidden="true"><svg class="robot robot-scan" viewBox="0 0 200 220"><use href="#i-robot"/></svg><svg class="cloud-loader cloud-scan" viewBox="0 0 240 140"><use href="#i-cloud-loader"/></svg></span><strong id="scan-state">Connecting</strong><span id="scan-elapsed">0s</span></div>
+          <ol id="scan-stages"></ol>
+        </div>
+        <div class="notice">
+          <strong>What is measured</strong>
+          <p>DNS, HTTP behaviour, security headers, accessibility markup, responsive CSS, SEO metadata, domain signals, asset sizes, JavaScript syntax and broken links. Browser checks appear only when Chromium is configured. Anything not measured is reported as unavailable, never as a pass.</p>
+        </div>
+        <div class="panel ad-slot" id="scan-ad">
+          <div>
+            <span class="ad-label">Sponsored</span>
+            <p>If this scanner helped, open the sponsor link. It is optional and never opens by itself.</p>
+          </div>
+          <a class="ghost support-link" href="https://asiafilm.org/4/3d69c158baac84acaa07eef157eab4a5" target="_blank" rel="noopener noreferrer sponsored" aria-label="Open sponsor link, Adsterra Smartlink"><svg aria-hidden="true"><use href="#i-heart"/></svg>Visit sponsor</a>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section data-view="results" class="view" hidden><div id="result-content"></div></section>
+
+      <!-- Category views -->
+      <section data-view="accessibility" class="view" hidden><div id="a11y-content"></div></section>
+      <section data-view="seo" class="view" hidden><div id="seo-content"></div></section>
+      <section data-view="performance" class="view" hidden><div id="perf-content"></div></section>
+      <section data-view="mobile" class="view" hidden><div id="mobile-content"></div></section>
+      <section data-view="security" class="view" hidden><div id="sec-content"></div></section>
+      <section data-view="domain" class="view" hidden><div id="domain-content"></div></section>
+      <section data-view="links" class="view" hidden><div id="links-content"></div></section>
+
+      <!-- Monitoring -->
+      <section data-view="monitors" class="view" hidden>
+        <div class="section-head">
+          <div><h2>Monitoring</h2><p>Track availability, response time and content changes for public websites.</p></div>
+          <button type="button" class="ghost" data-nav="dashboard">Dashboard</button>
+        </div>
+        <form class="panel monitor-form" id="monitor-form" novalidate>
+          <h3>Add a monitor</h3>
+          <p class="muted">Public HTTP and HTTPS addresses only. Intervals start at 5 minutes; daily and weekly runs use a local time.</p>
+          <div class="field"><label for="monitor-url">Website address</label><input id="monitor-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com" aria-describedby="monitor-error" required></div>
+          <label class="check-row" for="monitor-authorized"><input id="monitor-authorized" type="checkbox" required> I own this website or have written permission to monitor it.</label>
+          <div class="field-grid">
+            <div class="field"><label for="monitor-frequency">Frequency</label><select id="monitor-frequency"><option value="interval">Interval</option><option value="daily">Daily</option><option value="weekly">Weekly</option></select></div>
+            <div class="field"><label for="monitor-interval">Interval (minutes)</label><input id="monitor-interval" type="number" min="5" max="1440" step="1" value="15"></div>
+            <div class="field"><label for="monitor-time">Daily / weekly time</label><input id="monitor-time" type="time" value="09:00"></div>
+            <div class="field"><label for="monitor-day">Weekday</label><select id="monitor-day"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></div>
+          </div>
+          <p class="error" id="monitor-error" role="alert" hidden></p>
+          <div class="row-actions"><button type="submit" class="primary"><svg><use href="#i-plus"/></svg>Add monitor</button></div>
+        </form>
+        <div id="monitor-content" class="spaced"></div>
+      </section>
+
+      <!-- History -->
+      <section data-view="history" class="view" hidden>
+        <div class="section-head">
+          <div><h2>Scan history</h2><p>Encrypted at rest. Old records are removed automatically.</p></div>
+          <button type="button" class="ghost danger" id="history-clear">Clear history</button>
+        </div>
+        <div class="panel history-tools">
+          <div class="field"><label for="history-search">Search website</label><input id="history-search" type="search" placeholder="example.com" autocomplete="off"></div>
+          <div class="field"><label for="history-sort">Sort by</label><select id="history-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="high">Highest score</option><option value="low">Lowest score</option></select></div>
+          <button type="button" class="ghost" id="history-compare" disabled>Compare selected (0/2)</button>
+        </div>
+        <div id="history-content"></div>
+      </section>
+
+      <!-- Compare -->
+      <section data-view="compare" class="view" hidden>
+        <div class="section-head">
+          <div><h2>Compare websites</h2><p>Two independent scans, then a diff using WEBX TEST AI's own criteria.</p></div>
+          <button type="button" class="ghost" data-nav="history">Pick from history</button>
+        </div>
+        <form class="panel" id="compare-form" novalidate>
+          <div class="field"><label for="compare-a">Website A</label><input id="compare-a" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com" aria-describedby="compare-error" required></div>
+          <div class="field"><label for="compare-b">Website B</label><input id="compare-b" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="other-site.com" aria-describedby="compare-error" required></div>
+          <label class="check-row" for="compare-authorized"><input id="compare-authorized" type="checkbox" required> I own both websites or have written permission to test them.</label>
+          <p class="error" id="compare-error" role="alert" hidden></p>
+          <div class="row-actions"><button type="submit" class="primary"><svg><use href="#i-copy"/></svg>Compare websites</button></div>
+        </form>
+        <div id="compare-content" class="spaced"></div>
+      </section>
+
+      <!-- Report -->
+      <section data-view="report" class="view" hidden>
+        <div class="section-head">
+          <div><h2>Report viewer</h2><p>Review the current scan before downloading the PDF.</p></div>
+          <a class="primary link-button" id="report-download" href="#" download><svg><use href="#i-file"/></svg>Download PDF</a>
+        </div>
+        <div id="report-content"></div>
+      </section>
+
+      <!-- Platform -->
+      <section data-view="platform" class="view" hidden>
+        <div class="section-head">
+          <div><h2>Platform capability map</h2><p>What this installation actually measures, and where to see the evidence.</p></div>
+          <button type="button" class="ghost" data-nav="settings"><svg><use href="#i-settings"/></svg>Settings</button>
+        </div>
+        <div class="panel">
+          <h3>Implemented modules</h3>
+          <div class="capability-list">
+            <div class="capability"><h4>Scan engine</h4><p>DNS, HTTP behaviour, markup, headers, code, links, SEO metadata and domain signals. Browser rendering only when Chromium is configured.</p><div class="row-actions"><button type="button" class="table-button" data-nav="results">Results</button><button type="button" class="table-button" data-nav="platform">Capability map</button></div></div>
+            <div class="capability"><h4>Category analysis</h4><p>Accessibility, SEO, performance, mobile, security, links and domain checks with explicit unavailable states.</p><div class="row-actions"><button type="button" class="table-button" data-nav="seo">SEO</button><button type="button" class="table-button" data-nav="mobile">Mobile</button><button type="button" class="table-button" data-nav="domain">Domain</button></div></div>
+            <div class="capability"><h4>Monitoring</h4><p>Bounded availability checks, response times, uptime, change events, snapshots and baseline resets for public URLs.</p><div class="row-actions"><button type="button" class="table-button" data-nav="monitors">Monitoring</button></div></div>
+            <div class="capability"><h4>Comparison and export</h4><p>Same-criteria report diffs, website comparison jobs and PDF reports. These are not search rankings or guarantees.</p><div class="row-actions"><button type="button" class="table-button" data-nav="compare">Compare</button><button type="button" class="table-button" data-nav="report">Report</button></div></div>
+            <div class="capability"><h4>Privacy and limits</h4><p>Records are encrypted at rest. Internal and reserved targets are refused. Crawl depth, links and concurrency are bounded.</p><div class="row-actions"><button type="button" class="table-button" data-nav="settings">Settings</button></div></div>
+            <div class="capability"><h4>Honest limitations</h4><p>No real device testing, WCAG certification, penetration testing or invented measurements. Unavailable checks are disclosed.</p><div class="row-actions"><button type="button" class="table-button" data-nav="scan">Run a scan</button></div></div>
+          </div>
+        </div>
+        <div class="panel spaced">
+          <h3>Support this project</h3>
+          <p class="muted">WEBX TEST AI stays free to use. If it helped you, open the support page to follow a clearly labelled external sponsor link.</p>
+          <div class="row-actions"><a class="ghost support-link" href="support.html"><svg aria-hidden="true"><use href="#i-heart"/></svg>Open support page</a></div>
+        </div>
+        <div class="panel spaced"><h3>Runtime status</h3><dl class="facts" id="platform-health"><dt>Status</dt><dd>Loading…</dd></dl></div>
+      </section>
+
+      <!-- AI provider connections -->
+      <section data-view="ai" class="view" hidden>
+        <div class="section-head">
+          <div><h2>AI provider connections</h2><p>Connect an official Gemini, Anthropic or OpenAI API key for report explanations.</p></div>
+          <button type="button" class="ghost" data-nav="settings"><svg><use href="#i-settings"/></svg>Settings</button>
+        </div>
+        <div class="notice">
+          <strong>Keys stay on the server</strong>
+          <p>Keys are write-only in this interface, encrypted with AES-256-GCM, scoped to your account and never returned to the browser. OpenAI API keys are separate from ChatGPT subscriptions. A failed provider is never silently replaced.</p>
+        </div>
+        <div id="provider-list" class="provider-list" aria-live="polite"></div>
+        <div class="panel spaced">
+          <h3>Verification and fallback</h3>
+          <p class="muted">Testing calls the provider's official model-list endpoint with your saved key. The key is never sent to this page. If a provider fails, built-in rule-based explanations are shown unless a fallback provider is explicitly configured by the server operator.</p>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section data-view="settings" class="view" hidden>
+        <div class="two-col settings-grid">
+          <form class="panel" id="settings-form">
+            <h3>Scan defaults</h3>
+            <p class="muted">Applied to new scans. Stored on this device and validated before saving.</p>
+            <div class="field"><label for="set-crawlDepth">Crawl depth</label><input id="set-crawlDepth" type="number" min="0" max="3" step="1"></div>
+            <div class="field"><label for="set-maxPages">Maximum pages</label><input id="set-maxPages" type="number" min="1" max="40" step="1"></div>
+            <div class="field"><label for="set-maxLinks">Links checked</label><input id="set-maxLinks" type="number" min="1" max="200" step="1"></div>
+            <div class="field"><label for="set-concurrency">Concurrent requests</label><input id="set-concurrency" type="number" min="1" max="20" step="1"></div>
+            <p class="error" id="settings-error" role="alert" hidden></p>
+            <div class="row-actions"><button type="submit" class="primary">Save changes</button><button type="button" class="ghost" id="settings-reset">Restore defaults</button></div>
+            <p class="ok-text" id="settings-status" role="status" hidden></p>
+          </form>
+          <div class="panel">
+            <h3>Access and runtime</h3>
+            <p class="muted">If the server requires a bearer token, paste it here. It stays in this browser session and is never written to a report.</p>
+            <div class="field"><label for="auth-token">API token</label><input id="auth-token" type="password" autocomplete="off" placeholder="Optional"></div>
+            <div class="row-actions"><button type="button" class="ghost" id="token-save">Save for this session</button></div>
+            <dl class="facts" id="settings-health"></dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verified domains -->
+      <section data-view="domains" class="view" hidden>
+        <div class="section-head">
+          <div><h2>Verified domains</h2><p>Scans, monitors and comparisons open only for domains you have proven you control. Proofs expire and can be revoked.</p></div>
+          <button type="button" class="ghost" data-nav="scan">New scan</button>
+        </div>
+        <div class="two-col settings-grid">
+          <form class="panel" id="domain-form" novalidate>
+            <h3>Add a domain</h3>
+            <p class="muted">Enter the exact hostname you want to test. DNS TXT proof covers that host by default; HTML proof always covers only that host.</p>
+            <div class="field"><label for="domain-host">Domain or subdomain</label><input id="domain-host" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com" aria-describedby="domain-error" required></div>
+            <div class="field"><label for="domain-method">Verification method</label><select id="domain-method"><option value="dns">DNS TXT record</option><option value="html">HTML file</option></select></div>
+            <label class="check-row" for="domain-subdomains"><input id="domain-subdomains" type="checkbox"> Also cover all subdomains (DNS TXT only)</label>
+            <label class="check-row" for="domain-authorized"><input id="domain-authorized" type="checkbox" required> I own this domain or am authorized to manage its DNS and website.</label>
+            <p class="error" id="domain-error" role="alert" hidden></p>
+            <div class="row-actions"><button type="submit" class="primary"><svg><use href="#i-plus"/></svg>Create proof</button></div>
+          </form>
+          <div class="panel">
+            <h3>What gets published</h3>
+            <p class="muted">Only a random verification token. No scan data, account details or provider keys leave this service during verification. Subdomain scope is off unless you explicitly request it.</p>
+            <dl class="facts">
+              <dt>DNS name</dt><dd><code>_webx-verify.example.com</code></dd>
+              <dt>HTML file</dt><dd><code>/.well-known/webx-verify.txt</code></dd>
+              <dt>Consent</dt><dd>recorded with time, account and address</dd>
+            </dl>
+            <p class="muted spaced">A verification is refused if the host is private, reserved or an IP address. Scans of unverified hosts are rejected before any network request is made.</p>
+          </div>
+        </div>
+        <div id="domain-list" class="spaced" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="footer">Automated first-pass testing. Browser rendering, screen-reader review and penetration testing are not replaced by these checks. <span aria-hidden="true">·</span> <a class="footer-link" href="support.html">Support</a></footer>
+  </div>
+</div>
+
+<div class="ad-gate" id="ad-gate" hidden>
+  <div class="ad-gate-panel" role="dialog" aria-modal="true" aria-labelledby="ad-gate-title" aria-describedby="ad-gate-desc">
+    <p class="eyebrow">Before you continue</p>
+    <h2 id="ad-gate-title">Support this tool</h2>
+    <p id="ad-gate-desc">WEBX TEST AI is free to use. Please visit the sponsor link below, then continue to <strong id="ad-gate-action">your action</strong>.</p>
+    <div class="home-ad gate-ad">
+      <div>
+        <span class="ad-label">Sponsored</span>
+        <p>Optional external sponsor link. We do not control the destination or receive your scan data.</p>
+      </div>
+      <a class="primary support-link" id="ad-gate-open" href="https://asiafilm.org/4/3d69c158baac84acaa07eef157eab4a5" target="_blank" rel="noopener noreferrer sponsored" aria-label="Open sponsor link, Adsterra Smartlink"><svg aria-hidden="true"><use href="#i-heart"/></svg>Open sponsor link</a>
+    </div>
+    <div class="row-actions">
+      <button type="button" class="primary" id="ad-gate-continue">Continue to action</button>
+      <button type="button" class="ghost" id="ad-gate-cancel">Cancel</button>
+    </div>
+    <p class="support-note">The action starts only after you choose Continue. This prompt appears once per browser session.</p>
+  </div>
+</div>
+
+<div class="activity-dock" id="activity-dock" role="status" aria-live="polite" hidden>
+  <div class="activity-visual" aria-hidden="true">
+    <svg class="robot robot-dock" viewBox="0 0 200 220"><use href="#i-robot"/></svg>
+    <svg class="cloud-loader cloud-dock" viewBox="0 0 240 140"><use href="#i-cloud-loader"/></svg>
+  </div>
+  <div class="activity-copy">
+    <strong id="activity-title">Working...</strong>
+    <span id="activity-detail"></span>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="config.js?v=2.2.0-logo"></script>
+<script type="module" src="firebase-auth.js?v=2.2.0-logo"></script>
+<script src="app.js?v=2.2.0-logo"></script>
+<script src="webx-boot.js?v=2.2.0-logo" data-version="2.2.0-logo" defer></script>
+</body>
+</html>
